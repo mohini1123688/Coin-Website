@@ -1,4 +1,4 @@
-# Nupam.net: [Historical Coin Website]
+# Nupam.net: Indian Numismatics Coin Website
 A website showcasing the history of Indian coins.
 
 🔗 **Live:** [nupam.net](https://nupam.net)
