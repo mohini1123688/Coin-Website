@@ -1,4 +1,4 @@
-import './DeccanMarathaRulers.css';
+import CoinPage from './CoinPage';
 
 const content = [
   { type: 'heading', text: 'Coins of Deccan & Maratha Rulers' },
@@ -305,6 +305,7 @@ const content = [
   {
     type: 'figure', side: 'right',
     img: '/images/uploads/2019/12/Shivaji-2.jpg',
+    coin: true,
     caption: null,
     text: `Shivaji at very young age realized the importance of guerrilla warfare and taking advantage of growing weakness of Deccan sultanates, seized many forts in western Maharashtra and later annexed small Maratha principality of Jawali. Later in daredevil act, he killed Afzal Khan, the most powerful noble and general of Bijapur court. He came in direct conflict with Mughal emperor Aurangzeb, who never trusted Shivaji. He sent his able general and governor of Deccan, Shaista Khan. After two years of sporadic fighting, one night Shivaji secretly entered into Shahista Khan's palace, slew his son, his 40 bodyguards and personally attacked Khan. Khan barely escaped with his life by jumping out of the window, but during this escape lost his thumb and two fingers, chopped by Shivaji's sword. This daring attempt on the life of Mughal viceroy, who was also Emperor's uncle, immensely increased the prestige of Shivaji in Mughal court. Soon he performed another adventurous feat which was no less than earlier one. He sacked and plundered the richest Mughal port, Surat in 1664. More than 10 million rupees were taken while the Mughal governor of Surat took to his heels instead of resisting Shivaji.`,
   },
@@ -331,6 +332,7 @@ const content = [
   {
     type: 'figure', side: 'right',
     img: '/images/uploads/2019/12/Shivaji-3.jpg',
+    coin: true,
     caption: null,
     text: `At this juncture, Aurangzeb sent Jaysingh, Raja of Amber (Jaipur), a brave but tactful general who had long military experience in many campaigns of empire. His foresight and diplomatic skills were far superior to other Mughal generals. After few brave attempts to save his territory, Shivaji concluded a peace treaty at Purandhar fort and on insistence of Jay Singh, agreed to pay visit to Aurangzeb at Imperial court of Agra. Shivaji was coldly received by Aurangzeb, which wounded Shivaji's honor. He accused emperor of breach of faith whereupon he was imprisoned. He escaped from prison along with his son Prince Shambhuji and most of his colleagues (a fantastic episode!). Later shrewd Aurangzeb granted him title of Raja (king) and gave Vidarbha region of Maharashtra (Also called Berar).`,
   },
@@ -628,55 +630,5 @@ const content = [
 ];
 
 export default function DeccanMarathaRulers() {
-  return (
-    <article className="page kushana-page">
-      {content.map((block, i) => {
-        switch (block.type) {
-          case 'heading':
-            return <h2 className="section-heading" key={i}>{block.text}</h2>;
-
-          case 'figure':
-            return (
-              <section className={`media-row media-row--${block.side}`} key={i}>
-                <figure className="media-row__figure">
-                  <img src={block.img} alt={block.caption || ''} loading="lazy" />
-                  {block.caption && <figcaption>{block.caption}</figcaption>}
-                </figure>
-                {block.text && <p className="media-row__text">{block.text}</p>}
-              </section>
-            );
-
-          case 'gallery':
-            return (
-              <section className="coin-gallery" key={i}>
-                {block.images.map((im, j) => (
-                  <figure className="coin-gallery__item" key={j}>
-                    <img src={im.img} alt={im.caption || ''} loading="lazy" />
-                    {im.caption && <figcaption>{im.caption}</figcaption>}
-                  </figure>
-                ))}
-              </section>
-            );
-
-          case 'text':
-            return (
-              <section className="plain-text" key={i}>
-                {block.paragraphs.map((p, j) => <p key={j}>{p}</p>)}
-              </section>
-            );
-
-          case 'caption-block':
-            return (
-              <aside className="coin-caption" key={i}>
-                <p className="coin-caption__title">{block.title}</p>
-                {block.lines.map((l, j) => <p className="coin-caption__line" key={j}>{l}</p>)}
-              </aside>
-            );
-
-          default:
-            return null;
-        }
-      })}
-    </article>
-  );
+  return <CoinPage content={content} />;
 }

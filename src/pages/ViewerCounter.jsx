@@ -1,9 +1,24 @@
 import { useEffect, useState } from 'react';
 import './ViewerCounter.css';
 
-const NAMESPACE = 'nupam-coins'; // change to something unique to you
+const NAMESPACE = 'nupam-coins';
 const KEY = 'home-page-views';
 const DIGIT_COUNT = 6;
+
+// Shared by all mounts, so one page load = one hit
+let hitPromise = null;
+
+function hitCounter() {
+  if (!hitPromise) {
+    hitPromise = fetch(
+      `https://abacus.jasoncameron.dev/hit/${NAMESPACE}/${KEY}`
+    ).then((res) => {
+      if (!res.ok) throw new Error(`Counter returned ${res.status}`);
+      return res.json();
+    });
+  }
+  return hitPromise;
+}
 
 export default function ViewerCounter() {
   const [count, setCount] = useState(null);
@@ -12,22 +27,15 @@ export default function ViewerCounter() {
   useEffect(() => {
     let cancelled = false;
 
-    async function bumpCounter() {
-      try {
-        const res = await fetch(
-          `https://api.countapi.xyz/hit/${NAMESPACE}/${KEY}`
-        );
-        if (!res.ok) throw new Error('bad response');
-        const data = await res.json();
+    hitCounter()
+      .then((data) => {
         if (!cancelled) setCount(data.value);
-      } catch (err) {
-        const local = Number(localStorage.getItem(KEY) || 0) + 1;
-        localStorage.setItem(KEY, local);
-        if (!cancelled) setCount(local);
-      }
-    }
+      })
+      .catch((err) => {
+        console.error('Viewer counter failed:', err);
+        hitPromise = null; // allow a retry on next mount
+      });
 
-    bumpCounter();
     return () => { cancelled = true; };
   }, []);
 
@@ -41,8 +49,8 @@ export default function ViewerCounter() {
   const digits = String(count ?? 0).padStart(DIGIT_COUNT, '0').split('');
 
   return (
-    <div className="viewer-counter" aria-label={`Visitor count: ${count ?? '...'}`}>
-      <span className="viewer-counter__label">Visitors Since Site relaunched in 2026: </span>
+    <div className="viewer-counter" role="img" aria-label={`Visitor count: ${count ?? '...'}`}>
+      <span className="viewer-counter__label">Visitors since the site relaunched in 2026</span>
       <div className="viewer-counter__odometer">
         {count === null ? (
           <span className="viewer-counter__loading">· · ·</span>

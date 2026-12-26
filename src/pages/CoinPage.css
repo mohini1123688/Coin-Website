@@ -1,0 +1,164 @@
+/* Shared layout for every coin page. Used by CoinPage.jsx.
+   Sizes you are most likely to want to change are the variables below. */
+
+.coin-page {
+  --coin: 8.5rem;             /* picture of one coin */
+  --coin-both: 16rem;         /* picture showing both sides of a coin */
+  --coin-gap: 1rem;           /* space between two coins */
+  --caption-size: 0.9rem;     /* text under a coin */
+  --details-size: 0.95rem;    /* text beside the gold line */
+  overflow-wrap: break-word;
+}
+.coin-page *,
+.coin-page *::before,
+.coin-page *::after { box-sizing: border-box; }
+
+.coin-page figure { margin: 0; min-width: 0; }
+.coin-page img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--gold-line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+.coin-page figcaption {
+  margin-top: 0.75rem;
+  font-size: var(--caption-size);
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---- Coin pictures: every coin appears at about the same size ---- */
+.coin-page .coin-img { width: var(--coin); }
+.coin-page .coin-img[data-shape='both-sides'] { width: var(--coin-both); }
+.coin-page .coin-img--tall { width: auto; max-height: 15rem; }
+
+/* ---- Coins: one, a front/back pair, or a set ---- */
+.coin-set {
+  --cols: 2;
+  --col: var(--coin);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, var(--col)));
+  justify-content: center;
+  column-gap: var(--coin-gap);
+  margin: 2.5rem 0;
+}
+.coin-set[data-count='1'] { --cols: 1; --col: var(--coin-both); }
+.coin-set[data-count='3'] { --cols: 3; --col: 15rem; column-gap: 1.75rem; }
+.coin-set[data-count='4'] { --cols: 4; --col: 11.5rem; column-gap: 1.75rem; }
+.coin-set--wide { --col: 17rem; column-gap: 1.5rem; }
+.coin-set--wide img { width: 100%; }
+
+/* Images line up on their centres, captions line up on their first line */
+.coin-set__item {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding-bottom: 1.25rem;
+}
+.coin-set__item img { align-self: center; }
+
+/* ---- Coins on the left, details on the right ---- */
+.coin-row {
+  display: grid;
+  grid-template-columns: calc(var(--coin) * 2 + var(--coin-gap)) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 2.5rem;
+  margin: 2.75rem 0;
+}
+.coin-row .coin-set { margin: 0; }
+.coin-row .coin-set[data-count='3'],
+.coin-row .coin-set[data-count='4'] { --cols: 2; --col: var(--coin); column-gap: var(--coin-gap); }
+.coin-row .coin-set__item:nth-last-child(-n + 2) { padding-bottom: 0; }
+
+/* Two files that each show both sides are stacked, so the coins stay full size */
+.coin-set[data-count='2']:has([data-shape='both-sides']) { --cols: 1; --col: var(--coin-both); }
+.coin-set[data-count='2']:has([data-shape='both-sides']) .coin-set__item:first-child { padding-bottom: 1rem; }
+
+.coin-details {
+  padding: 0.6rem 0 0.6rem 1.1rem;
+  border-left: 2px solid var(--gold);
+  font-size: var(--details-size);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.coin-details p { margin: 0; font-size: inherit; line-height: inherit; color: inherit; }
+.coin-details p + p { margin-top: 0.15rem; }
+.coin-details .coin-details__title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--gold-deep);
+}
+.coin-page > .coin-details { max-width: 36rem; margin: 2.5rem auto; }
+
+/* ---- Picture with text flowing around it ---- */
+.coin-page .coin-story { display: flow-root; margin: 2.5rem 0; }
+.coin-page .coin-story__picture { width: 17rem; margin-top: 0.45rem; margin-bottom: 1rem; }
+.coin-page .coin-story__picture--left { float: left; margin-right: 2.25rem; }
+.coin-page .coin-story__picture--right { float: right; margin-left: 2.25rem; }
+.coin-page .coin-story__picture--small { width: 13.5rem; }
+.coin-page .coin-story__picture--large { width: 20rem; }
+.coin-page .coin-story__picture:has([data-shape='landscape']) { width: 25rem; }
+.coin-page .coin-story__picture--coin { width: 11rem; }
+.coin-page .coin-story__picture--coin:has([data-shape='both-sides']) { width: var(--coin-both); }
+.coin-story__picture img:not(.coin-img) { width: 100%; }
+.coin-story__picture--tall img:not(.coin-img) { width: auto; max-height: 30rem; }
+
+/* A short paragraph with nothing after it: centre it against a small picture */
+@media (min-width: 641px) {
+  .coin-page .coin-story--single:has(.coin-story__picture--small) { display: flex; align-items: center; }
+  .coin-story--single .coin-story__picture--small { flex: none; }
+  .coin-story--single .coin-story__picture--small.coin-story__picture--right { order: 1; }
+}
+
+/* ---- Picture on its own ---- */
+.coin-page .coin-picture { max-width: 30rem; margin: 2.5rem auto; }
+.coin-picture img { max-height: 34rem; }
+
+/* ---- Running text ---- */
+.coin-text { margin: 1.75rem 0; color: var(--ink-soft); }
+.coin-text p { margin: 0; }
+.coin-text p + p { margin-top: 1rem; }
+.coin-text ul { margin: 1rem 0 0 1.25rem; padding: 0; }
+.coin-text li { margin-bottom: 0.4rem; }
+
+/* ---- Tablets: details move under the coins ---- */
+@media (max-width: 800px) {
+  .coin-row { grid-template-columns: minmax(0, 1fr); row-gap: 1.75rem; }
+  .coin-row .coin-details { width: 100%; max-width: 25rem; margin-inline: auto; }
+  .coin-page .coin-story__picture,
+  .coin-page .coin-story__picture--large { width: 14rem; }
+  .coin-page .coin-story__picture:has([data-shape='landscape']) { width: 20rem; }
+  .coin-page .coin-story__picture--small { width: 12rem; }
+}
+
+/* ---- Phones ---- */
+@media (max-width: 640px) {
+  .coin-set[data-count='3'],
+  .coin-set[data-count='4'] { --cols: 2; --col: 11.5rem; column-gap: 1rem; }
+  /* odd one out sits in the middle */
+  .coin-set[data-count='3'] .coin-set__item:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.5rem);
+  }
+  .coin-set[data-count='3']:has([data-shape='both-sides']) { --cols: 1; --col: var(--coin-both); }
+  .coin-set[data-count='3']:has([data-shape='both-sides']) .coin-set__item:last-child { width: auto; }
+  .coin-page .coin-story__picture,
+  .coin-page .coin-story__picture:has([data-shape]) {
+    float: none;
+    width: 100%;
+    max-width: 18rem;
+    margin: 0 auto 1.5rem;
+  }
+  .coin-page .coin-story__picture--small { max-width: 13.5rem; }
+  .coin-page .coin-story__picture:has([data-shape='landscape']) { max-width: none; }
+}

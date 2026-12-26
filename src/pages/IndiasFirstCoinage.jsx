@@ -1,13 +1,12 @@
-import './IndiasFirstCoinage.css';
+import CoinPage from './CoinPage';
 
 const content = [
   { type: 'heading', text: 'ANCIENT INDIAN COINAGE' },
 
   {
     type: 'figure',
-    side: 'right',
+    side: 'right', size: 'small',
     img: '/images/uploads/2019/12/Lion-Capital-of-Ashoka.jpg',
-    className: 'lion',
     caption: 'The Lion Capital of Ashoka, Sarnath',
     text: `It is very difficult to know today where the concept of coinage first evolved, but based on available evidences, it appears that the concept of money as coins, which by definition here would be a piece of metal of defined weight stamped with symbol of authority for financial transaction, was conceived by three different civilizations independently and almost simultaneously. Coins were introduced as a means to trade things of daily usage in Greece (Archaic period), India and China in about 6th century BC. Most historians agree that the first coins of world were issued by Greeks living in Lydia and Ionia (located on the western coast of modern Turkey). These first coins were globules of Electrum, a naturally occurring alloy of gold and silver. These were crude coins of definite weight stamped with incuse punches issued by the local authorities in ~650 BC.`,
   },
@@ -36,7 +35,7 @@ const content = [
       {
         img: '/images/uploads/2019/12/anc1.gif',
         caption: 'Taxila Janapada, 600-303 BC, Silver, Satamana Bent bar, Two septa-radiate marks at ends, Uniface, Weight: 11.3 gm (100 ratti), Ref: MAC#4071',
-        className: 'tall_coin',
+        tall: true,
       },
       {
         img: '/images/uploads/2019/12/Narhan.jpg',
@@ -68,7 +67,7 @@ const content = [
     type: 'figure',
     side: 'left',
     img: '/images/uploads/2019/12/Yakshini-Statue.jpg',
-    className: 'yakshini',
+    size: 'tall',
     caption: 'Yakshini, 1st Century BC, Mauryan Period, excavated on banks of river Ganga at Didarganj, Bihar.',
     text: `Each of the kingdom have issued distinct type of silver coins to facilitate the trade. Shown above are some of the earliest coins of Indian subcontinent. The Shakya Janapada coin was found near Narhan village in Uttar Pradesh state, located near Gomati river, a tributary of Ganga. This rectangular coin, made of almost pure silver, has seven distinct punch marks including central 'pentagon enclosing a sphere' punch mark. We have performed surface electron microscopy on this coin, which indicates that the central mark was punched last. None of those marks show much resemblance to punch marks routinely seen on coins of other Janapadas. Three other punch-marked coins of India minted by Taxila (Takshashila), Koshala and Ashmaka Janapadas are also shown.
 
@@ -89,16 +88,13 @@ const content = [
     images: [
       {
         img: '/images/uploads/2019/12/nkosh1.gif',
-        className: 'smaller1',
         caption: 'Koshala Janapada, 600-470 BC, Silver, One and Half Karshapana? Weight: 4.68 gm ( 48 ratti), Reference: Series III, Group A of Hardaker, Rare',
       },
       {
-        className: 'smaller2',
         img: '/images/uploads/2019/12/thumbnail_IMG_5726-150x150.jpg',
         caption: 'Kuru Janapada, 500-350 BC, Silver, half Karshapana, Uniface, Weight: 1.6 gm',
       },
       {
-        className: 'smaller3',
         img: '/images/uploads/2019/12/ashm1.gif',
         caption: 'Kalinga Janapada 500-350 BC, Silver, half Karshapana, Uniface, Weight: 1.6 gm, Very Rare',
       },
@@ -110,8 +106,8 @@ const content = [
   {
     type: 'figure',
     side: 'right',
-    coin: true,
     img: '/images/uploads/2019/12/m1-150x150.jpg',
+    coin: true,
     caption: 'Bimbisara and Ajatashatru, Magadh, 500-430 BC, AR Karshapana, 3.6 gms, Reference: GH#189, Series I, Rare',
     text: `Most of these Janapadas were subsequently absorbed into Magadha Kingdom (ruled by Saisunaga dynasty) between 600-321 BC. Pradyotas of Avanti were defeated by Saisunaga in 400 BC. The most remarkable king of Magadha was Bimbisara (also called Shrenika) who ascended on throne in 545 BC. He annexed kingdom of Anga (east Bihar) and married princesses of Koshala and Vaishali thereby expanding his kingdom to the borders of Nepal. He was a very efficient administrator and built the city of RajGriha (Rajgir in Bihar state). Both, Goutam Buddha and Mahavir Jain preached their doctrines during his reign. His son Ajatshatru (494-462 BC) defeated many of his adversaries including humbling his uncle Presanjit of Koshala. He founded the city Pataliputra (modern Patna), which was metropolis of ancient India for next four centuries.`,
   },
@@ -223,7 +219,6 @@ const content = [
     side: 'left',
     layout: 'stacked',
     img: '/images/uploads/2019/12/Stupa-of-Sanchi.jpeg',
-    className: 'stupa',
     caption: 'Stupa of Sanchi',
     text: `The great Stupa at Sanchi is perhaps the finest surviving relic of the Mauryan empire. This great stupa is 54 feet in height and surrounded by exquisitely carved stone railings and four gateways. These elaborately carved gateways depicts events in life of Buddha and also lifestyle of people of that era. A famous Lion-Capital (four-lion pillar which is shown above) gleams in polished white sandstone realistically represents the artistic achievements of Indian artists and patronage of their masters. This Lion-Capital that Ashoka erected at Sarnath (in modern Madhya Pradesh state) has become the national emblem of modern republic of India. All the coins and currency notes of modern India have this four-lion symbol on it.`,
   },
@@ -240,7 +235,6 @@ const content = [
   {
     type: 'figure',
     side: 'right',
-    coin: true,
     img: '/images/uploads/2019/12/kun.gif',
     caption: null,
     text: `Ashoka was the last emperor of Mauryan empire which started it's decline soon after his death. Many kingdom arose out of ruins of this great empire. Northern India was divided into many republics (?) which were controlled by various ganas (tribes) like Achuyta, Ahicchatra, Arjunayana, Ayodhya, Eran, Kaushambi, Kuninda etc. The coins issued by these republics/Kingdoms are very interesting both historically and numismatically.`,
@@ -271,161 +265,5 @@ const content = [
 ];
 
 export default function IndiasFirstCoinage() {
-  function renderBlock(block, i) {
-    switch (block.type) {
-      case 'heading':
-        return <h2 className="section-heading" key={i}>{block.text}</h2>;
-
-      case 'figure':
-        if (block.coin) {
-          // unchanged coin branch — see step 2 for the paired version
-          return (
-            <section className="coin-feature" key={i}>
-              <figure className="coin-feature__figure">
-                <img
-                  src={block.img}
-                  alt={block.caption || ''}
-                  loading="lazy"
-                  className={block.className || ''}
-                />
-                {block.caption && <figcaption>{block.caption}</figcaption>}
-              </figure>
-              {block.text && <p className="coin-feature__text">{block.text}</p>}
-            </section>
-          );
-        }
-        if (block.layout === 'stacked') {
-          return (
-            <section className="media-stack" key={i}>
-              <p className="media-stack__text">{block.text}</p>
-              <figure className="media-stack__figure">
-                <img
-                  src={block.img}
-                  alt={block.caption || ''}
-                  loading="lazy"
-                  className={block.className || ''}
-                />
-                {block.caption && <figcaption>{block.caption}</figcaption>}
-              </figure>
-            </section>
-          );
-        }
-        return (
-          <section className={`media-row media-row--${block.side}`} key={i}>
-            <figure className="media-row__figure">
-              <img src={block.img} alt={block.caption || ''} loading="lazy" className={block.className || ''}/>
-              {block.caption && <figcaption>{block.caption}</figcaption>}
-            </figure>
-            {block.text && <p className="media-row__text">{block.text}</p>}
-          </section>
-        );
-
-      case 'gallery':
-        return (
-          <section className="coin-gallery_first" key={i}>
-            {block.images.map((im, j) => (
-              <figure className="coin-gallery__item_first" key={j}>
-                <img
-                  src={im.img}
-                  alt={im.caption || ''}
-                  loading="lazy"
-                  className={im.className || ''}
-                />
-                {im.caption && <figcaption>{im.caption}</figcaption>}
-              </figure>
-            ))}
-          </section>
-        );
-
-      case 'text':
-        return (
-          <section className="plain-text" key={i}>
-            {block.paragraphs.map((p, j) => <p key={j}>{p}</p>)}
-          </section>
-        );
-
-      case 'list':
-        return (
-          <section className="plain-text" key={i}>
-            <p>{block.intro}</p>
-            <ul className="janapada-list">
-              {block.items.map((it, j) => <li key={j}>{it}</li>)}
-            </ul>
-          </section>
-        );
-
-      case 'caption-block':
-        return (
-          <aside className="coin-caption_first" key={i}>
-            <p className="coin-caption__title_first">{block.title}</p>
-            {block.lines.map((l, j) => <p className="coin-caption__line_first" key={j}>{l}</p>)}
-          </aside>
-        );
-
-      default:
-        return null;
-    }
-  }
-
-  const nodes = [];
-  for (let i = 0; i < content.length; i++) {
-    const block = content[i];
-    const next = content[i + 1];
-
-    // Pair a gallery with an immediately-following caption-block: image(s) left, caption right
-    if (block.type === 'gallery' && next?.type === 'caption-block') {
-      nodes.push(
-        <section className="gallery-caption-row" key={i}>
-          <div className="coin-gallery_first coin-gallery_first--paired">
-            {block.images.map((im, j) => (
-              <figure className="coin-gallery__item_first" key={j}>
-                <img
-                  src={im.img}
-                  alt={im.caption || ''}
-                  loading="lazy"
-                  className={im.className || ''}
-                />
-                {im.caption && <figcaption>{im.caption}</figcaption>}
-              </figure>
-            ))}
-          </div>
-          <aside className="coin-caption_first coin-caption_first--paired">
-            <p className="coin-caption__title_first">{next.title}</p>
-            {next.lines.map((l, j) => <p className="coin-caption__line_first" key={j}>{l}</p>)}
-          </aside>
-        </section>
-      );
-      i += 1;
-      continue;
-    }
-
-    // Pair a single coin figure with an immediately-following caption-block: image left, caption right
-    if (block.type === 'figure' && block.coin && next?.type === 'caption-block') {
-      nodes.push(
-        <section className="coin-feature" key={i}>
-          <div className="coin-caption-row">
-            <figure className="coin-feature__figure coin-feature__figure--paired">
-              <img
-                src={block.img}
-                alt={block.caption || ''}
-                loading="lazy"
-                className={block.className || ''}
-              />
-            </figure>
-            <aside className="coin-caption_first coin-caption_first--paired">
-              <p className="coin-caption__title_first">{next.title}</p>
-              {next.lines.map((l, j) => <p className="coin-caption__line_first" key={j}>{l}</p>)}
-            </aside>
-          </div>
-          {block.text && <p className="coin-feature__text">{block.text}</p>}
-        </section>
-      );
-      i += 1;
-      continue;
-    }
-
-    nodes.push(renderBlock(block, i));
-  }
-
-  return <article className="page coinage-page">{nodes}</article>;
+  return <CoinPage content={content} />;
 }

@@ -1,4 +1,4 @@
-import './SouthernIndianDynasty.css';
+import CoinPage from './CoinPage';
 
 const content = [
   { type: 'heading', text: 'COINS OF SOUTHERN INDIAN DYNASTY' },
@@ -424,16 +424,21 @@ const content = [
     type: 'text',
     paragraphs: [
       `During his last days, Krishanadev Raya devoted all his attention in organization of his empire and improving the administration. He maintained friendly relationship with Portugese and granted some concessions to governor, Albuquerque. Reign of Krishanadev Raya reached to its zenith not only in terms of expanse of the empire, but also in terms of growth and development of literature, music, art and culture. Raya himself was an accomplished poet, musician, scholar and was fluent in Sanskrit, Telugu and Kannada. He wrote a immensely important (both historically and religiously) book Amuktamalyada in Telugu. He patronized many poets which includes Ashtadiggajas (eight elephants, the 8 great poets of Telugu) and scholars like Tenalirama. His reign also saw the remarkable development in art and architecture. The famous Hazara temple built during his reign is one of the fine example of Southern Temple architecture. Vithalaswami temple is another fine example of the Vijayanagar style of architecture. Krishandev Raya and all other rulers of this empire were pious and were devoted to Dharma, but they had very liberal outlook for other religions. According to Barbosa, a historian and many contemporary travelers, 'the Kings allows such freedom that every man would live without suffering and annoyance, whether he is a Christian, Jew, Moor or Hindu'.`,
-      `Achyut Raya succeeded as the ruler of empire; he minted some interesting coins showing a mythical 2-headed eagle, GandaBherunda, that had strength of carrying 4 elephants! This motif became so popular that later it was adopted as an official state emblem by Wodeyar dynasty of Mysuru and the modern state of Karnataka. The GandaBherunda was also shown on Hoysal coins, shown abive. There are two types Vijayanagar GandaBherunda types: an emblem form (left specimen above) and the second, bird walking (right specimen above). Both these types are shown. The reverse of these coins have the legend Sri Pratapa (A)chyut Raya in Devanagri script. These coins were minted in two denomination, the common half pagoda (1.67 gms) and rare, full pagoda (3.4 gms). The left picture is of full pagoda.`,
-      `Shown on right is the a carving located in the Rameshwara temple in town, Keladi (modern Karnataka state), built by Nayaka dynasty, who rose to power after the fall of Vijayanagar. This carving clearly shows the motif of GandaBherunda holding two elephants in beaks and two in its talons.`,
     ],
   },
 
   {
-    type: 'figure', side: 'left',
+    type: 'figure', side: 'right', wrap: true,
     img: '/images/uploads/2020/04/gandaberunda.jpg',
     caption: null,
-    text: null,
+  },
+
+  {
+    type: 'text',
+    paragraphs: [
+      `Achyut Raya succeeded as the ruler of empire; he minted some interesting coins showing a mythical 2-headed eagle, GandaBherunda, that had strength of carrying 4 elephants! This motif became so popular that later it was adopted as an official state emblem by Wodeyar dynasty of Mysuru and the modern state of Karnataka. The GandaBherunda was also shown on Hoysal coins, shown abive. There are two types Vijayanagar GandaBherunda types: an emblem form (left specimen above) and the second, bird walking (right specimen above). Both these types are shown. The reverse of these coins have the legend Sri Pratapa (A)chyut Raya in Devanagri script. These coins were minted in two denomination, the common half pagoda (1.67 gms) and rare, full pagoda (3.4 gms). The left picture is of full pagoda.`,
+      `Shown on right is the a carving located in the Rameshwara temple in town, Keladi (modern Karnataka state), built by Nayaka dynasty, who rose to power after the fall of Vijayanagar. This carving clearly shows the motif of GandaBherunda holding two elephants in beaks and two in its talons.`,
+    ],
   },
 
   {
@@ -446,55 +451,5 @@ const content = [
 ];
 
 export default function SouthernIndianDynasty() {
-  return (
-    <article className="page kushana-page">
-      {content.map((block, i) => {
-        switch (block.type) {
-          case 'heading':
-            return <h2 className="section-heading" key={i}>{block.text}</h2>;
-
-          case 'figure':
-            return (
-              <section className={`media-row media-row--${block.side}`} key={i}>
-                <figure className="media-row__figure">
-                  <img src={block.img} alt={block.caption || ''} loading="lazy" />
-                  {block.caption && <figcaption>{block.caption}</figcaption>}
-                </figure>
-                {block.text && <p className="media-row__text">{block.text}</p>}
-              </section>
-            );
-
-          case 'gallery':
-            return (
-              <section className="coin-gallery" key={i}>
-                {block.images.map((im, j) => (
-                  <figure className="coin-gallery__item" key={j}>
-                    <img src={im.img} alt={im.caption || ''} loading="lazy" />
-                    {im.caption && <figcaption>{im.caption}</figcaption>}
-                  </figure>
-                ))}
-              </section>
-            );
-
-          case 'text':
-            return (
-              <section className="plain-text" key={i}>
-                {block.paragraphs.map((p, j) => <p key={j}>{p}</p>)}
-              </section>
-            );
-
-          case 'caption-block':
-            return (
-              <aside className="coin-caption" key={i}>
-                <p className="coin-caption__title">{block.title}</p>
-                {block.lines.map((l, j) => <p className="coin-caption__line" key={j}>{l}</p>)}
-              </aside>
-            );
-
-          default:
-            return null;
-        }
-      })}
-    </article>
-  );
+  return <CoinPage content={content} />;
 }

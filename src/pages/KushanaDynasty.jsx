@@ -1,4 +1,4 @@
-import './KushanaDynasty.css';
+import CoinPage from './CoinPage';
 
 const content = [
   { type: 'heading', text: 'Coins of Kushana Dynasty' },
@@ -132,6 +132,7 @@ const content = [
   {
     type: 'figure', side: 'left',
     img: '/images/uploads/2019/12/vima9.jpg',
+    coin: true,
     caption: null,
     text: `In addition, Vima also issued copper coinage, in three denominations, Tetradrachm (~17 gms) Didrachm (~8.5 gms) and Drachm (~4.2 gms). A fine example of his Tetradrachm is shown below, where Vima is seen sacrificing at an altar. On reverse, Shiva and Nandi are seen. The obverse of this coin had legends written in cursive Greek (Bactrian), while reverse showed legends in Sanskrit, written in ancient Indian script, Kharoshti.`,
   },
@@ -220,17 +221,17 @@ const content = [
   },
 
   {
-    type: 'text',
-    paragraphs: [
-      `Apart from being a successful warrior, Kanishaka was certainly a man of great taste and superior knowledge. Although follower of early form of Hinduism, he patronized contemporary intellectuals including sage, Shakya-muni, who had introduced him to Buddhism. Kanishka summoned a great council of contemporary scholars and philosophers to examine the Buddhist scriptures and prepare commentaries on them. A celebrated philosopher, poet and dramatist Ashvaghosha, who wrote Buddha Charita, was in his court. He built many monuments, the most celebrated of all is the great Chaitya/Stupa, known as Shah-ji-ki-dheri stupa, at his capital Purushpur (Peshawar, which is located near the capital of modern Pakistan). This massive Stupa has been admired by many travelers down to late period. Chinese travellers Fa Hsien and Hsuan Tsang wrote detail description of Kanishka's temple building activity in Taxila and Gandhara (modern Pakistan). The casket/reliquary excavated from Kanishka's great stupa is shown below. The lid of the casket shows the Buddha sitting on lotus pedestal, and worshiped by Brahma and Indra. It contained three bone fragments of the Buddha, which were sent to Myanmar/Burma by the British archaeologists, following the excavation.`,
-      `Kanishka minted coinage in two metals, gold and copper. Gold coins were minted in two denominations; Dinar (or stater) and quarter Dinars. Quarter Dinars are rare coins and and are considered as one of the finest example of miniature art. Two such rarities are shown below:`,
-    ],
+    type: 'figure', side: 'right', wrap: true,
+    img: '/images/uploads/2019/12/Kanishkas-187x300.jpg',
+    caption: "Kanishka's casket/reliquary",
   },
 
   {
-    type: 'image',
-    img: '/images/uploads/2019/12/Kanishkas-187x300.jpg',
-    caption: "Kanishka's casket/reliquary",
+    type: 'text',
+    paragraphs: [
+      `Apart from being a successful warrior, Kanishaka was certainly a man of great taste and superior knowledge. Although follower of early form of Hinduism, he patronized contemporary intellectuals including sage, Shakya-muni, who had introduced him to Buddhism. Kanishka summoned a great council of contemporary scholars and philosophers to examine the Buddhist scriptures and prepare commentaries on them. A celebrated philosopher, poet and dramatist Ashvaghosha, who wrote Buddha Charita, was in his court. He built many monuments, the most celebrated of all is the great Chaitya/Stupa, known as Shah-ji-ki-dheri stupa, at his capital Purushpur (Peshawar, which is located near the capital of modern Pakistan). This massive Stupa has been admired by many travelers down to late period. Chinese travellers Fa Hsien and Hsuan Tsang wrote detail description of Kanishka's temple building activity in Taxila and Gandhara (modern Pakistan). The casket/reliquary excavated from Kanishka's great stupa is shown on right. The lid of the casket shows the Buddha sitting on lotus pedestal, and worshiped by Brahma and Indra. It contained three bone fragments of the Buddha, which were sent to Myanmar/Burma by the British archaeologists, following the excavation.`,
+      `Kanishka minted coinage in two metals, gold and copper. Gold coins were minted in two denominations; Dinar (or stater) and quarter Dinars. Quarter Dinars are rare coins and and are considered as one of the finest example of miniature art. Two such rarities are shown below:`,
+    ],
   },
 
   {
@@ -281,16 +282,22 @@ const content = [
     type: 'text',
     paragraphs: [
       `Huvishka succeeded Kanishka I. The record of his reign has been unearthed at Wardak, near Kabul. Huvishka built many magnificent monuments at Mathura. He was founder of a city Hushka in Kashmir named after him (described by Kalhan in his famous book, Rajatarangini). Kushana empire was at its zenith during Kanishka's and Huvishka's reign. Huvishka took many titles including 'Devaputra' (son of god) and perhaps was a patron of Mathura school of art. Dozens of breathtaking examples of this school of art can still be seen at Mathura museum.`,
-      `Shown below is one outstanding example of Huvishka's gold stater/Dinar, obverse of which shows him emerging from clouds, emphasizing his divine status (just like Vima and Kanishka). He is wearing rounded helmet decorated with antlers and crest ornament, jeweled yoke and loose fitting tunic. He holds an ornamental mace in his left hand and Ankusha (elephant goad or royal scepter) in right. Flames emerge from right shoulder. King is sporting Galamucha (sideburn). The Bactrian legend reads, 'Shaonano Shao Ooeshki Koshano'(King of kings, Huvishka Kushan). On reverse is the Four armed Lord Shiva (OHPO in bactrian) standing, with Nandipada symbol in left field. Shiva holds the Damru (Drum), Kamandalu (Vase) in his right hands, and the trident in his upper left hand. The lower left hand, he holds the Mriga (his hunt), an Indian antelope, by horns.`,
-      `Very likely, Huvishka was a sophisticated ruler, his cosmopolitan outlook is amply evident in his coinage. His early coins portray him as a warrior, sporting a beard and brandishing weapon (as shown below). But the transition is seen; his later coins show him a handsome king with a imperial crown and bejeweled tunic, having elephant goad/mace in his hand. This transition from a nomadic warrior (below) to a King accustomed to court life of opulence (a specimen of this type shown below), represents the only such example in Indian numismatic history.`,
-      `Huvishka minted coins with most variety, suggesting that his was the peaceful and prosperous reign. Although he has been patron of Hinayana Buddhism (record preserved in Mathura museum on pedestal of Bodhisattava sculpture), surprisingly, the coins showing Buddha were not minted by Huvishka.`,
     ],
   },
 
   {
-    type: 'image',
+    type: 'figure', side: 'left', wrap: true,
     img: '/images/uploads/2019/12/bodhi.png',
     caption: 'Bodhisattva, Kushan Period',
+  },
+
+  {
+    type: 'text',
+    paragraphs: [
+      `Shown below is one outstanding example of Huvishka's gold stater/Dinar, obverse of which shows him emerging from clouds, emphasizing his divine status (just like Vima and Kanishka). He is wearing rounded helmet decorated with antlers and crest ornament, jeweled yoke and loose fitting tunic. He holds an ornamental mace in his left hand and Ankusha (elephant goad or royal scepter) in right. Flames emerge from right shoulder. King is sporting Galamucha (sideburn). The Bactrian legend reads, 'Shaonano Shao Ooeshki Koshano'(King of kings, Huvishka Kushan). On reverse is the Four armed Lord Shiva (OHPO in bactrian) standing, with Nandipada symbol in left field. Shiva holds the Damru (Drum), Kamandalu (Vase) in his right hands, and the trident in his upper left hand. The lower left hand, he holds the Mriga (his hunt), an Indian antelope, by horns.`,
+      `Very likely, Huvishka was a sophisticated ruler, his cosmopolitan outlook is amply evident in his coinage. His early coins portray him as a warrior, sporting a beard and brandishing weapon (as shown below). But the transition is seen; his later coins show him a handsome king with a imperial crown and bejeweled tunic, having elephant goad/mace in his hand. This transition from a nomadic warrior (below) to a King accustomed to court life of opulence (a specimen of this type shown below), represents the only such example in Indian numismatic history.`,
+      `Huvishka minted coins with most variety, suggesting that his was the peaceful and prosperous reign. Although he has been patron of Hinayana Buddhism (record preserved in Mathura museum on pedestal of Bodhisattava sculpture), surprisingly, the coins showing Buddha were not minted by Huvishka.`,
+    ],
   },
 
   {
@@ -425,17 +432,17 @@ const content = [
   { type: 'heading', text: 'VASUDEVA I (192-228 AD)' },
 
   {
+    type: 'figure', side: 'right', wrap: true,
+    img: '/images/uploads/2019/12/Shiva-Kushan-1.jpg',
+    caption: '3-Headed, 4/6-armed Shiva, Kushan Period, 3rd-4th Century, Found at Akhun Dheri; Peshawar Museum',
+  },
+
+  {
     type: 'text',
     paragraphs: [
       `After Huvishka's reign, Vasudeva I took control of this dynasty. Vasudeva I was the last great king of the Kushan dynasty when Kushana empire was at it's height of splendor, prosperity and opulence. The largest number of Kushan coins that we uncover today seem to be minted during his reign. Most likely, he had his capital at Mathura (in northern India). He too was a patron of art and under his patronage Mathura school of art prospered. By the time of Vasudeva I, the Kushan dynasty had been totally assimilated in 'Indian' culture, as reflected in his and his successor's coins. All the coins were minted showing either Lord Shiva (Oesho) or Laxmi (Ardoxsho). Never again deity of Greek or Zoroastrian/Iranian pantheon was used by Kushan rulers on their coinage. Indeed, the influence of Buddhism too seem waned, reflecting inclination of majority of population towards Hinduism.`,
       `Majority of Vasudeva's coins were minted displaying Lord Shiva (as Oesho), often holding trident, Damru, a small Drum, and his bull, Nandi on reverse. An interesting aspect of his coinage include a series of gold coins minted showing four-armed, three headed Lord Shiva. The minute details of physical appearance displayed on these gold coins while portraying Lord Shiva (and his side heads) and his bull amply demonstrate the superb skills of die-engravers of Kushan period. Shown below is an excellent example of his coin, which is in mint condition. On obverse is the king shown wearing helmet and in complete regalia, sacrificing at a small altar. The legends are in Bactrian/Kharosthi, which are complete and very clear on this coin.`,
     ],
-  },
-
-  {
-    type: 'image',
-    img: '/images/uploads/2019/12/Shiva-Kushan-1.jpg',
-    caption: '3-Headed, 4/6-armed Shiva, Kushan Period, 3rd-4th Century, Found at Akhun Dheri; Peshawar Museum',
   },
 
   {
@@ -521,16 +528,22 @@ const content = [
     type: 'text',
     paragraphs: [
       `The three headed Lord Shiva depicting coins are very special; interestingly the icon itself is well-represented in contemporary art as 'Trimurti'. One of the best example is shown above, on votive panels of Kushan period.`,
-      `Lord Shiva, also known as Pashupati, is an earliest god that has been reliably shown to be worshiped in ancient India. He is a complex (and paradoxical) god depicted in multiple forms, both abstract (Shiv Linga) and anthropomorphic, where he is often shown with the vertical/horizontal third eye, moon crescent in his hair, and an erect phallus/penis. The three heads essentially symbolizes 3 distinct aspects of Shiva: creation, protection, and destruction. The right face often shows him a smiling female (or gentle male), a representation of Uma/Parvati, which symbolizes both creator and feminine side of Shiva. This face is also used as symbolism for Brahma, the creator. The left face, a mustached young man symbolizes the terrifying Aghora or Bhairava form of Lord Shiva, often known as Rudra-Shiva, the Destroyer. He has the third eye on his forehead, a primary weapon for destruction. The central face is calm (almost meditating) form that also symbolizes preserver, Lord Vishnu.`,
-      `An early sculpture of Shiva (identified as SadaShiva) carved in 4th-7th century and excavated from Salt Range of modern Pakistan and another sculpture recovered from Kashmir, India show excellent representation of these three forms of Shiva.`,
     ],
   },
 
   {
-    type: 'figure', side: 'left',
+    type: 'figure', side: 'left', wrap: true,
     img: '/images/uploads/2019/12/Three-headed-Shiva-Harvard-University-Art-Museum-199x300.jpg',
     caption: 'Three headed Shiva, Kashmir, India, 8th Century; Harvard University Art Museum',
-    text: `Another well known representation of 3-headed Shiva is seen at Elephanta or Gharapuri Caves. This 20 ft high colossus was carved out of a single rock in 6-7th century (shown below, in center). This amazing masterpiece provides all the details of three forms of Shiva, which essentially remained unchanged over 2 millenniums. Three Kushan rulers, Huvishka, Vasudeva I and Kanishka II minted three-headed Shiva coins, all are shown here (above and below).`,
+  },
+
+  {
+    type: 'text',
+    paragraphs: [
+      `Lord Shiva, also known as Pashupati, is an earliest god that has been reliably shown to be worshiped in ancient India. He is a complex (and paradoxical) god depicted in multiple forms, both abstract (Shiv Linga) and anthropomorphic, where he is often shown with the vertical/horizontal third eye, moon crescent in his hair, and an erect phallus/penis. The three heads essentially symbolizes 3 distinct aspects of Shiva: creation, protection, and destruction. The right face often shows him a smiling female (or gentle male), a representation of Uma/Parvati, which symbolizes both creator and feminine side of Shiva. This face is also used as symbolism for Brahma, the creator. The left face, a mustached young man symbolizes the terrifying Aghora or Bhairava form of Lord Shiva, often known as Rudra-Shiva, the Destroyer. He has the third eye on his forehead, a primary weapon for destruction. The central face is calm (almost meditating) form that also symbolizes preserver, Lord Vishnu.`,
+      `An early sculpture of Shiva (identified as SadaShiva) carved in 4th-7th century and excavated from Salt Range of modern Pakistan and another sculpture recovered from Kashmir, India show excellent representation of these three forms of Shiva.`,
+      `Another well known representation of 3-headed Shiva is seen at Elephanta or Gharapuri Caves. This 20 ft high colossus was carved out of a single rock in 6-7th century (shown below, in center). This amazing masterpiece provides all the details of three forms of Shiva, which essentially remained unchanged over 2 millenniums. Three Kushan rulers, Huvishka, Vasudeva I and Kanishka II minted three-headed Shiva coins, all are shown here (above and below).`,
+    ],
   },
 
   {
@@ -674,121 +687,6 @@ const content = [
   },
 ];
 
-function renderBlock(block, i) {
-  switch (block.type) {
-    case 'heading':
-      return <h2 className="section-heading" key={i}>{block.text}</h2>;
-
-    case 'figure':
-      return (
-        <section
-          className={`media-row media-row--${block.side}${block.size === 'large' ? ' media-row--large' : ''}`}
-          key={i}
-        >
-          <figure className={`media-row__figure${block.size === 'large' ? ' media-row__figure--large' : ''}`}>
-            <img src={block.img} alt={block.caption || ''} loading="lazy" />
-            {block.caption && <figcaption>{block.caption}</figcaption>}
-          </figure>
-          {block.text && <p className="media-row__text">{block.text}</p>}
-        </section>
-      );
-
-    case 'image':
-      return (
-        <figure className="standalone-image" key={i}>
-          <img src={block.img} alt={block.caption || ''} loading="lazy" />
-          {block.caption && <figcaption>{block.caption}</figcaption>}
-        </figure>
-      );
-
-    case 'gallery':
-      return (
-        <section className={`coin-gallery${block.variant === 'wide' ? ' coin-gallery--wide' : ''}`} key={i}>
-          {block.images.map((im, j) => (
-            <figure className="coin-gallery__item" key={j}>
-              <img src={im.img} alt={im.caption || ''} loading="lazy" />
-              {im.caption && <figcaption>{im.caption}</figcaption>}
-            </figure>
-          ))}
-        </section>
-      );
-
-    case 'text':
-      return (
-        <section className="plain-text" key={i}>
-          {block.paragraphs.map((p, j) => <p key={j}>{p}</p>)}
-        </section>
-      );
-
-    case 'caption-block':
-      return (
-        <aside className="coin-caption" key={i}>
-          <p className="coin-caption__title">{block.title}</p>
-          {block.lines.map((l, j) => <p className="coin-caption__line" key={j}>{l}</p>)}
-        </aside>
-      );
-
-    default:
-      return null;
-  }
-}
-
 export default function KushanaDynasty() {
-  const nodes = [];
-
-  for (let i = 0; i < content.length; i++) {
-    const block = content[i];
-    const next = content[i + 1];
-
-    // Coin gallery (front + back coin images) immediately followed by a caption-block:
-    // images left, caption right. Only applies to actual coin (non-wide) galleries —
-    // wide/illustration galleries are never paired this way.
-    if (block.type === 'gallery' && block.variant !== 'wide' && next?.type === 'caption-block') {
-      nodes.push(
-        <section className="gallery-caption-row" key={i}>
-          <div className="coin-gallery coin-gallery--paired">
-            {block.images.map((im, j) => (
-              <figure className="coin-gallery__item" key={j}>
-                <img src={im.img} alt={im.caption || ''} loading="lazy" />
-                {im.caption && <figcaption>{im.caption}</figcaption>}
-              </figure>
-            ))}
-          </div>
-          <aside className="coin-caption coin-caption--paired">
-            <p className="coin-caption__title">{next.title}</p>
-            {next.lines.map((l, j) => <p className="coin-caption__line" key={j}>{l}</p>)}
-          </aside>
-        </section>
-      );
-      i += 1;
-      continue;
-    }
-
-    // Single coin figure immediately followed by a caption-block: image left, caption right,
-    // any paragraph text (if present) renders full-width below the row.
-    if (block.type === 'figure' && next?.type === 'caption-block') {
-      nodes.push(
-        <section className="coin-feature" key={i}>
-          <div className="coin-caption-row">
-            <figure
-              className={`media-row__figure media-row__figure--paired${block.size === 'large' ? ' media-row__figure--paired-large' : ''}`}
-            >
-              <img src={block.img} alt={block.caption || ''} loading="lazy" />
-            </figure>
-            <aside className="coin-caption coin-caption--paired">
-              <p className="coin-caption__title">{next.title}</p>
-              {next.lines.map((l, j) => <p className="coin-caption__line" key={j}>{l}</p>)}
-            </aside>
-          </div>
-          {block.text && <p className="coin-feature__text">{block.text}</p>}
-        </section>
-      );
-      i += 1;
-      continue;
-    }
-
-    nodes.push(renderBlock(block, i));
-  }
-
-  return <article className="page kushana-page">{nodes}</article>;
+  return <CoinPage content={content} />;
 }

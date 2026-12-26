@@ -1,4 +1,4 @@
-import './WesternCentralIndianDynasty.css';
+import CoinPage from './CoinPage';
 
 const content = [
   { type: 'heading', text: 'COINS OF WESTERN AND CENTRAL INDIAN DYNASTY' },
@@ -321,6 +321,7 @@ const content = [
   {
     type: 'figure', side: 'left',
     img: '/images/uploads/2019/12/Picture3.jpg',
+    coin: true,
     caption: null,
     text: null,
   },
@@ -331,16 +332,21 @@ const content = [
     type: 'text',
     paragraphs: [
       `During 717 to 920 AD the Kabul valley, Zabul and Gandhara, till river Sindhu or Indus, (modern Afghanistan and Pakistan) was occupied by Turko-Hephthalic kings. Because of spread of Hinduism in these kingdoms, these dynasties were popularly known as 'Hindu Shahis of Kabul and Gandhara'. At this time Arabs united under banner of Islam and made many advances on Shah of Kabul and Ratbil of Zabul. Ratbils succumbed to muslims after brave struggle in 870 AD. Shah of Kabul, a proud descendant of Great Kushan emperor, Kanishka, maintained his kingdom till the end of ninth century and later replaced by Kallar or Lalliyas who founded Hindu Shahiya dynasty of Udabhandapura (Ohind or WaiHind or Und, near modern Attock in Punjab, Pakistan).`,
-      `This Brahmanical Shahi of Afganistan and Punjab (modern Pakistan) minted interesting coins, called 'bull and horseman' type coins which were later adopted by many post-Gupta dynasties; an example of Chahaman/Chauhan dynasty is shown below. Interestingly, these coins were also widely used as prototype by all muslim conquerors and rulers of North-west part of India which includes Mahmud of Ghor. These coins were first minted by Spalapati Deva in mid-ninth century. Later on the Samanta Deva coinage was used as prototype for increasingly debased coinage (an alloy of silver and copper known as Billon) struck by many dynasties. Shown below is a fine example of coin of this dynasty. On the obverse is a horseman who holds a long spear with legend "Bhi" on left margin. The reverse of these silver coins display a recumbent bull partly draped with an ornamental cloth and stamped with the mark of trident on his rear flank. Above is the legend, "Shri Samanta Deva".`,
-      `Shown on right is an amazing sculpture of Lord Vishnu made during Shahi of Kabul rule, found in Punjab, and currently housed in Metropolitan Museum of Art.`,
     ],
   },
 
   {
-    type: 'figure', side: 'right',
+    type: 'figure', side: 'right', wrap: true,
     img: '/images/uploads/2019/12/Lord-Vishnu-10th-Century-Punjab.-Metropolitan-museum-of-Art-811x1024.jpg',
     caption: 'Lord Vishnu, 10th Century, Punjab. Metropolitan museum of Art, New York',
-    text: null,
+  },
+
+  {
+    type: 'text',
+    paragraphs: [
+      `This Brahmanical Shahi of Afganistan and Punjab (modern Pakistan) minted interesting coins, called 'bull and horseman' type coins which were later adopted by many post-Gupta dynasties; an example of Chahaman/Chauhan dynasty is shown below. Interestingly, these coins were also widely used as prototype by all muslim conquerors and rulers of North-west part of India which includes Mahmud of Ghor. These coins were first minted by Spalapati Deva in mid-ninth century. Later on the Samanta Deva coinage was used as prototype for increasingly debased coinage (an alloy of silver and copper known as Billon) struck by many dynasties. Shown below is a fine example of coin of this dynasty. On the obverse is a horseman who holds a long spear with legend "Bhi" on left margin. The reverse of these silver coins display a recumbent bull partly draped with an ornamental cloth and stamped with the mark of trident on his rear flank. Above is the legend, "Shri Samanta Deva".`,
+      `Shown on right is an amazing sculpture of Lord Vishnu made during Shahi of Kabul rule, found in Punjab, and currently housed in Metropolitan Museum of Art.`,
+    ],
   },
 
   {
@@ -561,6 +567,12 @@ const content = [
   },
 
   {
+    type: 'figure', side: 'right', wrap: true,
+    img: '/images/uploads/2019/12/Adhai_Din-ka.jpg',
+    caption: null,
+  },
+
+  {
     type: 'text',
     paragraphs: [
       `Rulers of Chahamana dyansty were very fine warriors; both Vigraharaja and Prithviraja were reputed to be exceptional in their archery skills, the possible reason for Vigraharaja to show Lord Rama on his coins, also described to be the greatest archer in Ramayana. Vigraharaja in particular was prolific builder, he is known to have built a Sanskrit college and a temple dedicated to goddess Saraswati. This was located close to cluster of over 20 different Hindu and Jain temples at his capital, Ajmer. After the defeat of his descendant, Prithviraja, Ghori ordered his general Qutub-ud-din Aibak (later Sultan of Delhi), College/Sraswati temple to be converted into the Mosque. The nearby other temples were pulled down and used as a building material for this majestic and one of the earliest Islamic structure, a mosque, in India, today popularly known as Adhai din ka Zhopra. This imposing structure was later completed by Iltutimish, shown on right. It is well preserved and draws parallel to the Qutub Minar and other structures build in Delhi, post-conquest.`,
@@ -568,65 +580,8 @@ const content = [
       `Loss of Delhi and Ajmer by Chahamana ruler had far reaching consequences in India history. Successive Islamic dynasties ruled central, northern and north-western India (modern Pakistan) for next 7 centuries, till Marathas overcame them to become next power broker of Indian subcontinent.`,
     ],
   },
-
-  {
-    type: 'figure', side: 'left',
-    img: '/images/uploads/2019/12/Adhai_Din-ka.jpg',
-    caption: null,
-    text: null,
-  },
 ];
 
 export default function WesternCentralIndianDynasty() {
-  return (
-    <article className="page kushana-page">
-      {content.map((block, i) => {
-        switch (block.type) {
-          case 'heading':
-            return <h2 className="section-heading" key={i}>{block.text}</h2>;
-
-          case 'figure':
-            return (
-              <section className={`media-row media-row--${block.side}`} key={i}>
-                <figure className="media-row__figure">
-                  <img src={block.img} alt={block.caption || ''} loading="lazy" />
-                  {block.caption && <figcaption>{block.caption}</figcaption>}
-                </figure>
-                {block.text && <p className="media-row__text">{block.text}</p>}
-              </section>
-            );
-
-          case 'gallery':
-            return (
-              <section className="coin-gallery" key={i}>
-                {block.images.map((im, j) => (
-                  <figure className="coin-gallery__item" key={j}>
-                    <img src={im.img} alt={im.caption || ''} loading="lazy" />
-                    {im.caption && <figcaption>{im.caption}</figcaption>}
-                  </figure>
-                ))}
-              </section>
-            );
-
-          case 'text':
-            return (
-              <section className="plain-text" key={i}>
-                {block.paragraphs.map((p, j) => <p key={j}>{p}</p>)}
-              </section>
-            );
-
-          case 'caption-block':
-            return (
-              <aside className="coin-caption" key={i}>
-                <p className="coin-caption__title">{block.title}</p>
-                {block.lines.map((l, j) => <p className="coin-caption__line" key={j}>{l}</p>)}
-              </aside>
-            );
-
-          default:
-            return null;
-        }
-      })}
-    </article>
-  );
+  return <CoinPage content={content} />;
 }

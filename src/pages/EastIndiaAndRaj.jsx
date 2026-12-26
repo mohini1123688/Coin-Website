@@ -1,4 +1,4 @@
-import './EastIndiaAndRaj.css';
+import CoinPage from './CoinPage';
 
 const content = [
   { type: 'heading', text: 'EAST INDIA COMPANY COINAGE' },
@@ -205,7 +205,7 @@ const content = [
   { type: 'heading', text: 'COINS OF MODERN INDIA' },
 
   {
-    type: 'figure', side: 'right',
+    type: 'figure', side: 'right', size: 'small',
     img: '/images/uploads/2019/12/Lion-Capital-of-Ashoka.jpg',
     caption: 'Lion Capital of Ashoka',
     text: `India declared independence on 15th August 1947. India was partitioned into three parts. India, Pakistan and Bangladesh (former East pakistan). India was declared as Republic in 1950. On 15th August 1950, India introduced it's own coinage, all of which have Ashokas (the greatest Mauryan Emperor) Lion Capital motif (described in First coinage of India). This Lion-Capital erected by Ashoka (four-lion pillar which is shown above) gleams in polished white sandstone realistically represents the artistic achievements of Indian artists and patronage of their masters, in ancient period. This Lion-Capital, erected at Sarnath (in modern Madhya Pradesh state) has become the national emblem of modern republic of India. All the coins and currency notes of modern India have this four-lion symbol on it.`,
@@ -230,55 +230,5 @@ const content = [
 ];
 
 export default function EastIndiaAndRaj() {
-  return (
-    <article className="page kushana-page">
-      {content.map((block, i) => {
-        switch (block.type) {
-          case 'heading':
-            return <h2 className="section-heading" key={i}>{block.text}</h2>;
-
-          case 'figure':
-            return (
-              <section className={`media-row media-row--${block.side}`} key={i}>
-                <figure className="media-row__figure">
-                  <img src={block.img} alt={block.caption || ''} loading="lazy" />
-                  {block.caption && <figcaption>{block.caption}</figcaption>}
-                </figure>
-                {block.text && <p className="media-row__text">{block.text}</p>}
-              </section>
-            );
-
-          case 'gallery':
-            return (
-              <section className="coin-gallery" key={i}>
-                {block.images.map((im, j) => (
-                  <figure className="coin-gallery__item" key={j}>
-                    <img src={im.img} alt={im.caption || ''} loading="lazy" />
-                    {im.caption && <figcaption>{im.caption}</figcaption>}
-                  </figure>
-                ))}
-              </section>
-            );
-
-          case 'text':
-            return (
-              <section className="plain-text" key={i}>
-                {block.paragraphs.map((p, j) => <p key={j}>{p}</p>)}
-              </section>
-            );
-
-          case 'caption-block':
-            return (
-              <aside className="coin-caption" key={i}>
-                <p className="coin-caption__title">{block.title}</p>
-                {block.lines.map((l, j) => <p className="coin-caption__line" key={j}>{l}</p>)}
-              </aside>
-            );
-
-          default:
-            return null;
-        }
-      })}
-    </article>
-  );
+  return <CoinPage content={content} />;
 }

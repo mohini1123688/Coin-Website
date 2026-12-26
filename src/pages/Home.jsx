@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './Home.css';
 import ViewerCounter from './ViewerCounter';
 
@@ -34,12 +35,44 @@ const blocks = [
   },
 ];
 
+// One coin from each collection, oldest first. Swap `img` to feature a different coin.
+const periods = [
+  { to: '/indias-first-coinage', date: '600 BC', name: "India's First Coinage", img: '/images/uploads/2019/12/Narhan.jpg' },
+  { to: '/kushana-dynasty', date: '110 AD', name: 'Kushana Dynasty', img: '/images/uploads/2019/12/Picture9.png' },
+  { to: '/golden-age-gupta', date: '335 AD', name: 'Golden Age of the Guptas', img: '/images/uploads/2019/12/rlyr1.gif' },
+  { to: '/deccan-maratha-rulers', date: '733 AD', name: 'Deccan and Maratha Rulers', img: '/images/uploads/2019/12/chal2.gif' },
+  { to: '/mughals-islamic-dynasties', date: '1556 AD', name: 'Mughals and Islamic Dynasties', img: '/images/uploads/2019/12/Akb1.jpg' },
+  { to: '/east-india-and-raj', date: '1835 AD', name: 'East India Company and Raj', img: '/images/uploads/2019/12/twomo.gif' },
+];
+
 export default function Home() {
+  const [opening, ...rest] = blocks;
+
   return (
     <article className="page home">
       <h1>Nupam's Website of Indian Coins</h1>
 
-      {blocks.map((b, i) => (
+      <section className="home-opening">
+        <img src={opening.img} alt={opening.alt} />
+        <p>{opening.text}</p>
+      </section>
+
+      <nav className="home-periods" aria-label="Coins by period">
+        <h2>Coins by period</h2>
+        <ol>
+          {periods.map((p) => (
+            <li key={p.to}>
+              <Link to={p.to}>
+                <img src={p.img} alt="" loading="lazy" />
+                <span className="home-periods__date">{p.date}</span>
+                <span className="home-periods__name">{p.name}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      {rest.map((b, i) => (
         <section className="home-row" key={i}>
           <img className="home-row__img" src={b.img} alt={b.alt} loading="lazy" />
           <p className="home-row__text">{b.text}</p>
@@ -48,11 +81,11 @@ export default function Home() {
 
       <div className="coin-rule"><span /></div>
 
-      <p>Feel free to contact me for all the additional information that you may like to know about any coin/s.</p>
-      <p>Dr Nupam Mahajan (<a href="mailto:nupam@msn.com">nupam@msn.com</a>)</p>
-
-      <ViewerCounter />
+      <footer className="home-contact">
+        <p>Feel free to contact me for all the additional information that you may like to know about any coin/s.</p>
+        <p>Dr Nupam Mahajan (<a href="mailto:nupam@msn.com">nupam@msn.com</a>)</p>
+        <ViewerCounter />
+      </footer>
     </article>
-    
   );
 }
