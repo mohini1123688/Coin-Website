@@ -52,32 +52,38 @@ export default function Home() {
     <article className="page home">
       <h1>Nupam's Website of Indian Coins</h1>
 
-      <section className="home-opening">
-        <img src={opening.img} alt={opening.alt} />
-        <p>{opening.text}</p>
-      </section>
+      <div className="home-columns">
+        <div className="home-story">
+          <section className="home-opening">
+            <img src={opening.img} alt={opening.alt} />
+            <p>{opening.text}</p>
+          </section>
 
-      <nav className="home-periods" aria-label="Coins by period">
-        <h2>Coins by period</h2>
-        <ol>
-          {periods.map((p) => (
-            <li key={p.to}>
-              <Link to={p.to}>
-                <img src={p.img} alt="" loading="lazy" />
-                <span className="home-periods__date">{p.date}</span>
-                <span className="home-periods__name">{p.name}</span>
-              </Link>
-            </li>
+          {rest.map((b, i) => (
+            <section className="home-row" key={i}>
+              <img className="home-row__img" src={b.img} alt={b.alt} loading="lazy" />
+              <p className="home-row__text">{b.text}</p>
+            </section>
           ))}
-        </ol>
-      </nav>
+        </div>
 
-      {rest.map((b, i) => (
-        <section className="home-row" key={i}>
-          <img className="home-row__img" src={b.img} alt={b.alt} loading="lazy" />
-          <p className="home-row__text">{b.text}</p>
-        </section>
-      ))}
+        <nav className="home-periods" aria-label="Coins by period">
+          <h2>Coins by period</h2>
+          <ol>
+            {periods.map((p) => (
+              <li key={p.to}>
+                <Link to={p.to}>
+                  <img src={p.img} alt="" loading="lazy" />
+                  <span className="home-periods__label">
+                    <span className="home-periods__date">{p.date}</span>
+                    <span className="home-periods__name">{p.name}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
 
       <div className="coin-rule"><span /></div>
 
