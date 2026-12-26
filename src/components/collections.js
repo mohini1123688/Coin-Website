@@ -9,7 +9,7 @@ export const collections = [
     ],
   },
   {
-    title: 'Regional dynasties',
+    title: 'Regional Dynasties',
     links: [
       { to: '/western-central-indian-dynasty', label: 'Western & Central India' },
       { to: '/southern-indian-dynasty', label: 'Southern India' },
@@ -18,7 +18,7 @@ export const collections = [
     ],
   },
   {
-    title: 'Mughals to modern India',
+title: 'Mughals to Modern India',
     links: [
       { to: '/mughals-islamic-dynasties', label: 'Mughals & Islamic Dynasties' },
       { to: '/princely-states', label: 'Princely States' },
