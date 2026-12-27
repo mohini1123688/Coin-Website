@@ -27,7 +27,7 @@
   margin-top: 0.75rem;
   font-size: var(--caption-size);
   line-height: 1.4;
-  color: var(--muted);
+  color: var(--ink);
   text-align: center;
   text-wrap: balance;
 }
@@ -85,7 +85,7 @@
   border-left: 2px solid var(--gold);
   font-size: var(--details-size);
   line-height: 1.5;
-  color: var(--muted);
+  color: var(--ink);
 }
 .coin-details p { margin: 0; font-size: inherit; line-height: inherit; color: inherit; }
 .coin-details p + p { margin-top: 0.15rem; }
@@ -124,7 +124,9 @@
 .coin-picture img { max-height: 34rem; }
 
 /* ---- Running text ---- */
-.coin-text { margin: 1.75rem 0; color: var(--ink-soft); }
+.coin-text { margin: 1.75rem 0; }
+.coin-page .coin-text p,
+.coin-page .coin-text li { font-size: var(--text-size); line-height: var(--text-leading); color: var(--text-color); }
 .coin-text p { margin: 0; }
 .coin-text p + p { margin-top: 1rem; }
 .coin-text ul { margin: 1rem 0 0 1.25rem; padding: 0; }

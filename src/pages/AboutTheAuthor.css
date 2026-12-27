@@ -1,4 +1,6 @@
 .about *, .about *::before, .about *::after { box-sizing: border-box; }
+.page.about p,
+.page.about li { font-size: var(--text-size); line-height: var(--text-leading); color: var(--text-color); }
 .about a { color: var(--gold-deep); text-underline-offset: 3px; }
 
 /* ---- Portrait and biography ---- */
@@ -18,13 +20,10 @@
 }
 .about-intro__bio {
   margin: 0;
-  font-size: 1.2rem;
-  line-height: 1.6;
-  color: var(--ink);
 }
 
 /* ---- Essay: one comfortable reading column ---- */
-.about-essay { max-width: 42rem; margin: 4rem auto 2rem; color: var(--ink-soft); }
+.about-essay { max-width: 42rem; margin: 4rem auto 2rem; }
 .about-essay h2 {
   margin: 0 0 1.75rem;
   font-size: 2.1rem;
@@ -50,6 +49,5 @@
 @media (max-width: 700px) {
   .about-intro { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.75rem; }
   .about-intro__photo { max-width: 15rem; }
-  .about-intro__bio { font-size: 1.1rem; }
   .about-essay { margin-top: 3rem; }
 }

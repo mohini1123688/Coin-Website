@@ -1,5 +1,15 @@
 /* ---- Shared page + coin-block styles (gold on white) ------------------- */
 
+/* Text style for every paragraph on the site. Change it here and it changes everywhere. */
+.page {
+  --text-size: 1.15rem;
+  --text-leading: 1.6;
+  --text-color: var(--ink);
+}
+@media (max-width: 640px) {
+  .page { --text-size: 1.1rem; }
+}
+
 .page {
   max-width: 900px;
   margin: 0 auto;

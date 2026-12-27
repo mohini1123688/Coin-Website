@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import './page.css';
 import './Home.css';
 import ViewerCounter from './ViewerCounter';
 
@@ -67,8 +68,8 @@ export default function Home() {
           ))}
         </div>
 
-        <nav className="home-periods" aria-label="Coins by period">
-          <h2>Coins by period</h2>
+        <nav className="home-periods" aria-label="Coins by Period">
+          <h2>Coins by Period</h2>
           <ol>
             {periods.map((p) => (
               <li key={p.to}>

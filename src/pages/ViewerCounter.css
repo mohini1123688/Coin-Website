@@ -9,7 +9,7 @@
 
 .viewer-counter__label {
   font-size: 0.95rem;
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
 .viewer-counter__odometer {

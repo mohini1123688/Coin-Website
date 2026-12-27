@@ -41,9 +41,9 @@
 }
 .home-opening img,
 .home-row__img { width: 100%; margin-top: 0.4rem; }
+.page.home p { font-size: var(--text-size); line-height: var(--text-leading); color: var(--text-color); }
 .home-opening p,
-.home-row__text { margin: 0; color: var(--ink-soft); }
-.home-opening p { font-size: 1.15rem; line-height: 1.6; color: var(--ink); }
+.home-row__text { margin: 0; }
 
 /* ---- Coins by period: stays in view while the paragraphs scroll ---- */
 .home-periods h2 {
@@ -100,7 +100,7 @@
   line-height: 1.2;
   color: var(--gold-deep);
 }
-.home-periods__name { display: block; font-size: 0.95rem; line-height: 1.3; color: var(--ink-soft); }
+.home-periods__name { display: block; font-size: 0.95rem; line-height: 1.3; color: var(--ink); }
 .home-periods li:hover::after { background: var(--gold); }
 .home-periods a:hover img { border-color: var(--gold); }
 .home-periods a:hover .home-periods__name { text-decoration: underline; text-underline-offset: 3px; }
@@ -126,5 +126,4 @@
   .home-row { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.25rem; }
   .home-opening img,
   .home-row__img { width: 8.5rem; }
-  .home-opening p { font-size: 1.1rem; }
 }
